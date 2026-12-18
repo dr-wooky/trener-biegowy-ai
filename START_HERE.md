@@ -32,7 +32,11 @@ i reagując na odpowiedzi — **nie** wyrzucając na raz formularza 15 pytań:
    orientacyjne daty wystarczą na start).
 3. Realny harmonogram: ile treningów i w które dni, typowe pory dnia, ograniczenia pracy.
 4. Zdrowie: kontuzje i ograniczenia (zapisz w `pomiary/`, z zastrzeżeniem,
-   że nie jesteś lekarzem). Pytaj wprost, to jest za ważne na kafelki.
+   że nie jesteś lekarzem). Pytaj wprost, to jest za ważne na kafelki. Jeśli zgłosi
+   uraz lub ból — **nie pomijaj i nie przechodź do planowania**: doprecyzuj miejsce
+   i początek dolegliwości, czy ma diagnozę (lekarz/USG/fizjoterapeuta — a jeśli nie ma,
+   nazwij to wprost), leczenie/rehabilitację, ból 0–10 w spoczynku/przy chodzeniu/
+   przy biegu i co medyk dopuszcza. Bez tego bramka medyczna jest otwarta (niżej).
 5. Czego nie lubisz / czego absolutnie nie chcesz w planie (np. bieżnia, poranki).
 
 ## Po rozmowie — Ty zapisujesz profil
@@ -40,10 +44,28 @@ i reagując na odpowiedzi — **nie** wyrzucając na raz formularza 15 pytań:
 1. Zapisz wynik do `profil.md` w katalogu głównym repo własnymi słowami agenta
    (nie wymagaj od użytkownika żadnego pliku z zewnątrz). Struktura profilu:
    zawodnik (imię, status), cel i kalendarz, punkt wyjścia (PB/staż/dni/kontuzje),
-   sprzęt i źródło danych, ton, metoda, preferencje, uwagi. Datę pierwszego
-   uruchomienia dopisz na końcu.
+   sprzęt i źródło danych, ton, metoda, preferencje, uwagi oraz sekcję
+   „Status danych na start” (co wiemy z pomiarów, czego nie wiemy — strefy,
+   telemetria, kontuzja/diagnoza). Datę pierwszego uruchomienia dopisz na końcu.
 2. Pokaż użytkownikowi krótkie podsumowanie profilu i zapytaj, czy coś poprawić.
 3. Dalej: krok MCP (niżej) i szkielety + pierwszy plan.
+
+## Bramki przed szkieletem makrocyklu i pierwszym planem
+
+Nie przeskakuj od kilku odpowiedzi na czacie od razu do makrocyklu. Najpierw domknij:
+
+1. **Medyczna:** zgłoszona kontuzja/ból wyjaśniona wg pkt 4 wyżej (diagnoza albo jej brak
+   nazwany wprost, leczenie, skala bólu, dopuszczone obciążenie). Otwarta bramka =
+   brak planu biegowego; co najwyżej bezbolesny cross-training i kierunek „najpierw diagnostyka”.
+2. **Danych:** zegarek/telemetria omówiona i — jeśli istnieje — pobrana (2–4 tygodnie
+   aktywności; RHR/HRV/sen/obciążenie, gdy dostępne). Jeśli zawodnik odmawia albo danych
+   nie ma: zapisz „brak telemetrii” w profilu i planuj zachowawczo. Brak tej rozmowy = błąd.
+3. **Stref/testów:** HRmax, strefy tętna i tempo progowe ustalone z pomiarów/testu —
+   albo jawnie „nieznane”, wtedy pierwsze tygodnie tempem rozmownym/RPE oznaczonym jako
+   prowizoryczne + konkretny test terenowy wpisany jako zadanie z datą. Nie wymyślaj stref.
+4. **Niewiadome zapisane:** w `profil.md` sekcja „Status danych na start” (wiemy / nie wiemy).
+   Dopiero gdy bramki są domknięte albo świadomie oznaczone jako otwarte/nieznane,
+   idziesz dalej.
 
 ## Krok: dane z zegarka (MCP) — zaproponuj, nie wymuszaj
 
