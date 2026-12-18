@@ -33,6 +33,7 @@ Droga uruchomienia: lokalny serwer wizarda (wizard/serwer.py)
 
 ## Zawodnik
 - Imię / pseudonim: {g('imie')}
+- Status: {g('status')}
 - Sposób zwracania się: {g('zwrot')}
 - Ton trenera: {g('ton')}
 - System operacyjny: {g('system')}
@@ -51,6 +52,7 @@ Droga uruchomienia: lokalny serwer wizarda (wizard/serwer.py)
 ## Sprzęt i metoda
 - Zegarek / źródło danych: {g('zegarek')}
 - Preferowana metoda treningu: {g('metoda')}
+- Preferencje treningowe: {g('preferencje')}
 - Uwagi od zawodnika: {g('uwagi')}
 """
 
@@ -103,9 +105,9 @@ class Handler(BaseHTTPRequestHandler):
             self._send(400, b"Oczekiwano obiektu JSON")
             return
         # Tylko znane, tekstowe pola — żadnych sekretów w profilu.
-        keys = ["imie", "zwrot", "ton", "system", "cel_glowny", "data_celu",
+        keys = ["imie", "zwrot", "status", "ton", "system", "cel_glowny", "data_celu",
                 "starty_inne", "pb", "staz", "dni", "kontuzje", "zegarek",
-                "metoda", "uwagi"]
+                "metoda", "preferencje", "uwagi"]
         clean = {k: str(data.get(k, ""))[:2000] for k in keys}
         clean["_saved_at"] = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
         clean["_zrodlo"] = "wizard (serwer lokalny)"

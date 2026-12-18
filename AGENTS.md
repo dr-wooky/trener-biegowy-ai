@@ -8,10 +8,13 @@ zanim zaczniesz normalną rozmowę trenerską. Dotyczy to każdej nowej sesji �
 nie zakładaj, że onboarding robił ktoś inny, dopóki nie sprawdziłeś plików.
 
 Kluczowa reguła tej procedury (szczegóły w `START_HERE.md`): domyślną i rekomendowaną
-drogą jest **wizard na lokalnym serwerze** (`wizard/uruchom.bat` / `uruchom.sh` albo
-`python wizard/serwer.py`, tylko `127.0.0.1`). Statyczny HTML to wariant bez uruchamiania
-plików. **Wywiad w czacie jest wyłącznie fallbackiem** — oferuj go dopiero, gdy użytkownik
-odrzuci obie formy wizarda. Nigdy nie wystawiaj czatu jako opcji nr 1 ani „(Recommended)”.
+drogą jest **wizard na lokalnym serwerze** — **uruchamiasz go samodzielnie** swoim
+narzędziem shell/exec (`python wizard/serwer.py`, tylko `127.0.0.1`) i podajesz
+użytkownikowi wydrukowany adres z tokenem jako link; nie odsyłaj go do klikania
+nazwy pliku (to otwiera edytor, nie uruchamia strony). Statyczny HTML to wariant
+bez uruchamiania plików. **Wywiad w czacie jest wyłącznie fallbackiem** — oferuj go
+dopiero, gdy użytkownik odrzuci obie formy wizarda. Nigdy nie wystawiaj czatu
+jako opcji nr 1 ani „(Recommended)”.
 
 ---
 

@@ -6,7 +6,7 @@
 <title>Trener biegowy — wizard startowy</title>
 <style>
   body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f1b2d;color:#eaf2ff;margin:0}
-  .wrap{max-width:640px;margin:24px auto;padding:0 16px 40px}
+  .wrap{max-width:680px;margin:24px auto;padding:0 16px 40px}
   .coach{display:flex;gap:16px;align-items:center;background:#16283f;border-radius:16px;padding:16px;margin-bottom:20px}
   .coach .face{font-size:64px;line-height:1}
   .coach p{margin:0;font-size:15px}
@@ -15,16 +15,26 @@
   .step.active{display:block}
   h2{margin-top:0;font-size:20px}
   small.hint{color:#9fb8d8;display:block;margin:-6px 0 12px}
-  label{display:block;margin:14px 0 4px;font-weight:600}
-  input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #35517a;background:#0d1828;color:#eaf2ff;font-size:15px}
-  textarea{min-height:70px}
+  .q{font-weight:700;margin:18px 0 8px}
+  .q:first-of-type{margin-top:0}
+  .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .tile{display:block;cursor:pointer;background:#0d1828;border:2px solid #35517a;border-radius:14px;padding:14px 12px;text-align:center;font-size:15px;line-height:1.35}
+  .tile small{display:block;color:#9fb8d8;font-size:12px;margin-top:4px}
+  .tile input{position:absolute;opacity:0;pointer-events:none}
+  .tile:has(input:checked){border-color:#ffb020;background:#2a2113;color:#ffe1a1}
+  .tile:has(input:focus-visible){outline:2px solid #ffb020;outline-offset:2px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{cursor:pointer;background:#0d1828;border:2px solid #35517a;border-radius:999px;padding:8px 14px;font-size:14px}
+  .chip input{position:absolute;opacity:0;pointer-events:none}
+  .chip:has(input:checked){border-color:#ffb020;background:#2a2113;color:#ffe1a1}
+  input[type="text"],input[type="date"],textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #35517a;background:#0d1828;color:#eaf2ff;font-size:15px}
+  textarea{min-height:64px}
   .row{display:flex;gap:10px;justify-content:space-between;margin-top:20px}
   button{background:#ffb020;color:#1b1200;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer}
   button.secondary{background:#243a57;color:#eaf2ff}
   button:disabled{opacity:.5;cursor:default}
   .dots{color:#9fb8d8;margin-bottom:10px;font-size:13px}
   #done{display:none;background:#12351f;border-radius:16px;padding:20px}
-  #done a{color:#8be0a4}
   code{background:#0d1828;padding:2px 6px;border-radius:6px}
 </style>
 </head>
@@ -33,62 +43,116 @@
   <div class="coach">
     <div class="face">🏃‍♂️</div>
     <p><b>Stary, jestem Twoim trenerem.</b><br>
-    Kliknij parę kroków, a potem wróć do agenta i napisz <code>gotowe</code>.
-    Odpowiadaj szczerze — szara strefa zaczyna się od kłamstwa w formularzu. 😉</p>
+    Klikaj kafelki — co pasuje, to klikasz, reszta mnie nie obchodzi.
+    Na końcu klikniesz „Zapisz i wróć do agenta”, a potem napiszesz mu: <code>gotowe</code>.</p>
   </div>
   <div class="dots" id="dots"></div>
 
   <form id="wizard">
     <section class="step" data-step="0">
-      <h2>1. Cel i starty</h2>
-      <label>Imię lub pseudonim</label>
-      <input name="imie" placeholder="np. Marek / biegacz_88">
-      <label>Jak mam się zwracać?</label>
-      <input name="zwrot" placeholder="np. Marek (bez Panie Prezesie)">
-      <label>Główny cel (dystans + co chcesz osiągnąć)</label>
-      <input name="cel_glowny" placeholder="np. półmaraton poniżej 1:35">
-      <label>Data celu (jeśli znana)</label>
-      <input name="data_celu" type="date">
-      <label>Inne ważne starty po drodze</label>
-      <textarea name="starty_inne" placeholder="np. dycha we wrześniu (ważna), parkrun co tydzień (na luzie)"></textarea>
+      <h2>1. Kim jesteś i dokąd biegniesz</h2>
+      <div class="q">Jak mam Cię nazywać?</div>
+      <input type="text" name="imie" placeholder="np. Marek (albo zostaw puste)">
+      <div class="q">Gdzie jesteś teraz?</div>
+      <div class="tiles">
+        <label class="tile"><input type="radio" name="status" value="Początkujący">🌱 Początkujący<small>buduję nawyk</small></label>
+        <label class="tile"><input type="radio" name="status" value="Wracam po przerwie">🔙 Wracam po przerwie<small>kiedyś biegałem</small></label>
+        <label class="tile"><input type="radio" name="status" value="Regularny amator">🏃 Regularny amator<small>biegam co tydzień</small></label>
+        <label class="tile"><input type="radio" name="status" value="Zawodnik zaawansowany">🚀 Zawodnik zaawansowany<small>ścigam wyniki</small></label>
+      </div>
+      <div class="q">Główny cel?</div>
+      <div class="tiles">
+        <label class="tile"><input type="radio" name="cel_typ" value="5 km">5 km</label>
+        <label class="tile"><input type="radio" name="cel_typ" value="10 km">10 km</label>
+        <label class="tile"><input type="radio" name="cel_typ" value="Półmaraton">Półmaraton</label>
+        <label class="tile"><input type="radio" name="cel_typ" value="Maraton">Maraton</label>
+        <label class="tile"><input type="radio" name="cel_typ" value="Ultra / trail">Ultra / trail</label>
+        <label class="tile"><input type="radio" name="cel_typ" value="Po prostu forma i zdrowie">💪 Forma i zdrowie<small>bez wyścigu</small></label>
+        <label class="tile"><input type="radio" name="cel_typ" value="Jeszcze nie wiem">🤷 Jeszcze nie wiem<small>doradź mi</small></label>
+      </div>
+      <div class="q">Data celu (jeśli znana)</div>
+      <input type="date" name="data_celu">
     </section>
 
     <section class="step" data-step="1">
-      <h2>2. Punkt wyjścia — bez ściemy</h2>
-      <label>Rekordy życiowe albo obecny poziom</label>
-      <input name="pb" placeholder="np. 10 km 44:12; ostatnio bezpiecznie 46:00">
-      <label>Staż biegowy</label>
-      <input name="staz" placeholder="np. 3 lata, ostatnio regularnie od roku">
-      <label>Realnie: ile dni treningowych w tygodniu?</label>
-      <input name="dni" placeholder="np. 4 — wt, czw, sob, nie">
-      <label>Kontuzje / ograniczenia (ważne!)</label>
-      <textarea name="kontuzje" placeholder="np. kolano po maratonie 2024; brak bólu od 2 mies."></textarea>
+      <h2>2. Ile i kiedy realnie trenujesz</h2>
+      <div class="q">Ile dni w tygodniu?</div>
+      <div class="tiles">
+        <label class="tile"><input type="radio" name="dni_liczba" value="2 dni">2</label>
+        <label class="tile"><input type="radio" name="dni_liczba" value="3 dni">3</label>
+        <label class="tile"><input type="radio" name="dni_liczba" value="4 dni">4</label>
+        <label class="tile"><input type="radio" name="dni_liczba" value="5 dni">5</label>
+        <label class="tile"><input type="radio" name="dni_liczba" value="6 dni">6</label>
+      </div>
+      <div class="q">Które dni pasują? (kliknij wszystkie pasujące)</div>
+      <div class="chips">
+        <label class="chip"><input type="checkbox" name="dni_dzien" value="pon">Pon</label>
+        <label class="chip"><input type="checkbox" name="dni_dzien" value="wt">Wt</label>
+        <label class="chip"><input type="checkbox" name="dni_dzien" value="śr">Śr</label>
+        <label class="chip"><input type="checkbox" name="dni_dzien" value="czw">Czw</label>
+        <label class="chip"><input type="checkbox" name="dni_dzien" value="pt">Pt</label>
+        <label class="chip"><input type="checkbox" name="dni_dzien" value="sob">Sob</label>
+        <label class="chip"><input type="checkbox" name="dni_dzien" value="nie">Nie</label>
+      </div>
+      <div class="q">Staż biegowy</div>
+      <div class="tiles">
+        <label class="tile"><input type="radio" name="staz" value="poniżej roku">Do roku</label>
+        <label class="tile"><input type="radio" name="staz" value="1–3 lata">1–3 lata</label>
+        <label class="tile"><input type="radio" name="staz" value="3–10 lat">3–10 lat</label>
+        <label class="tile"><input type="radio" name="staz" value="ponad 10 lat">10+ lat 🔥</label>
+      </div>
+      <div class="q">Aktualny poziom / rekordy (krótko, opcjonalnie)</div>
+      <input type="text" name="pb" placeholder="np. 10 km ok. 48 min">
     </section>
 
     <section class="step" data-step="2">
       <h2>3. Sprzęt, ton i metoda</h2>
-      <label>Zegarek / skąd brać dane?</label>
-      <select name="zegarek">
-        <option>COROS</option><option>Garmin</option><option>Polar</option>
-        <option>Suunto</option><option>Amazfit / inne</option>
-        <option>Tylko Strava</option><option>Na razie ręcznie / nie wiem</option>
-      </select>
-      <label>System operacyjny komputera</label>
-      <select name="system">
-        <option>Windows</option><option>macOS</option><option>Linux</option><option>Nie wiem</option>
-      </select>
-      <label>Jak ma mówić do Ciebie trener?</label>
-      <select name="ton">
-        <option value="twarda miłość — prosto z mostu, ale z głową">Twarda miłość (ostro, ale po ludzku)</option>
-        <option value="spokojny mentor">Spokojny mentor</option>
-        <option value="analityk danych">Analityk danych (liczby, trendy, wykresy)</option>
-        <option value="kumpel do biegania">Kumpel do biegania</option>
-        <option value="jeszcze nie wiem — zaproponuj">Nie wiem, zaproponuj mi coś</option>
-      </select>
-      <label>Metoda treningu (albo „nie wiem”)</label>
-      <input name="metoda" placeholder="np. nie wiem doradź / słyszałem o polaryzacji 80/20">
-      <label>Coś, co trener powinien wiedzieć</label>
-      <textarea name="uwagi" placeholder="np. pracuję na zmiany, nie biegam przed 6:00, nienawidzę bieżni"></textarea>
+      <div class="q">Zegarek / źródło danych</div>
+      <div class="tiles">
+        <label class="tile"><input type="radio" name="zegarek" value="COROS">COROS</label>
+        <label class="tile"><input type="radio" name="zegarek" value="Garmin">Garmin</label>
+        <label class="tile"><input type="radio" name="zegarek" value="Polar">Polar</label>
+        <label class="tile"><input type="radio" name="zegarek" value="Suunto">Suunto</label>
+        <label class="tile"><input type="radio" name="zegarek" value="Inny zegarek">Inny</label>
+        <label class="tile"><input type="radio" name="zegarek" value="Tylko Strava">📱 Tylko Strava</label>
+        <label class="tile"><input type="radio" name="zegarek" value="Na razie ręcznie / nie mam">✋ Ręcznie / nie mam</label>
+      </div>
+      <div class="q">Jak ma mówić do Ciebie trener?</div>
+      <div class="tiles">
+        <label class="tile"><input type="radio" name="ton" value="twarda miłość — prosto z mostu, ale z głową">🪓 Twarda miłość<small>ostro, ale po ludzku</small></label>
+        <label class="tile"><input type="radio" name="ton" value="spokojny mentor">🧘 Spokojny mentor</label>
+        <label class="tile"><input type="radio" name="ton" value="analityk danych">📊 Analityk danych<small>liczby i trendy</small></label>
+        <label class="tile"><input type="radio" name="ton" value="kumpel do biegania">🤝 Kumpel do biegania</label>
+      </div>
+      <div class="q">Styl treningu</div>
+      <div class="tiles">
+        <label class="tile"><input type="radio" name="metoda" value="polaryzacja 80/20">⚖️ Polaryzacja 80/20<small>dużo lekko, mało mocno</small></label>
+        <label class="tile"><input type="radio" name="metoda" value="dużo pracy progowej">🏔️ Dużo progów<small>styl norweski</small></label>
+        <label class="tile"><input type="radio" name="metoda" value="klasyczny plan proporcji">📅 Klasyczny plan<small>Danielsa / Higgon</small></label>
+        <label class="tile"><input type="radio" name="metoda" value="nie wiem — doradź">🤷 Nie wiem, doradź</label>
+      </div>
+    </section>
+
+    <section class="step" data-step="3">
+      <h2>4. Co Ci pasuje, a co odpada</h2>
+      <div class="q">Kliknij wszystko, co Ci gra:</div>
+      <div class="tiles">
+        <label class="tile"><input type="checkbox" name="preferencje" value="lubię interwały">⚡ Interwały</label>
+        <label class="tile"><input type="checkbox" name="preferencje" value="lubię długie wybiegania">🌄 Długie wybiegania</label>
+        <label class="tile"><input type="checkbox" name="preferencje" value="siła 2x w tygodniu ok">🏋️ Siła 2×/tydz.</label>
+        <label class="tile"><input type="checkbox" name="preferencje" value="treningi rano">🌅 Treningi rano</label>
+        <label class="tile"><input type="checkbox" name="preferencje" value="treningi wieczorem">🌆 Treningi wieczorem</label>
+        <label class="tile"><input type="checkbox" name="preferencje" value="biegam z grupą/klubem">👥 Biegam z grupą</label>
+        <label class="tile"><input type="checkbox" name="preferencje" value="biegam samemu">🎧 Biegam samemu</label>
+        <label class="tile"><input type="checkbox" name="preferencje" value="bez bieżni">🚫 Bez bieżni</label>
+      </div>
+      <div class="q">Kontuzje / ograniczenia</div>
+      <div class="tiles">
+        <label class="tile"><input type="radio" name="stan_zdrowia" value="brak bólu i ograniczeń">✅ Nic mnie nie boli</label>
+        <label class="tile"><input type="radio" name="stan_zdrowia" value="mam uraz/ograniczenie — opis w polu niżej">🩹 Mam coś do zgłoszenia</label>
+      </div>
+      <div class="q">Opisz krótko (kontuzje, praca, czego nie lubisz — opcjonalnie)</div>
+      <textarea name="uwagi" placeholder="np. kolano protekting od marca; praca zmianowa, nie biegam przed 6:00"></textarea>
     </section>
 
     <div class="row">
@@ -117,18 +181,37 @@ function show(i){
   next.style.display = i===steps.length-1 ? 'none' : '';
   save.style.display = i===steps.length-1 ? '' : 'none';
 }
-prev.onclick = ()=>show(Math.max(0,cur-1));
+prev.onclick = ()=>{cur=Math.max(0,cur-1);show(cur);};
 next.onclick = ()=>{cur=Math.min(steps.length-1,cur+1);show(cur);};
 show(0);
 
 function collect(){
-  const o = {};
-  new FormData(document.getElementById('wizard')).forEach((v,k)=>o[k]=v);
-  return o;
+  const fd = new FormData(document.getElementById('wizard'));
+  const get = k => (fd.get(k)||'').toString().trim();
+  const getAll = k => fd.getAll(k).map(String);
+  const dniDni = getAll('dni_dzien');
+  const stan = get('stan_zdrowia');
+  return {
+    imie: get('imie'),
+    status: get('status'),
+    cel_glowny: get('cel_typ'),
+    data_celu: get('data_celu'),
+    dni: [get('dni_liczba'), dniDni.length ? '(' + dniDni.join(', ') + ')' : ''].filter(Boolean).join(' '),
+    staz: get('staz'),
+    pb: get('pb'),
+    zegarek: get('zegarek'),
+    ton: get('ton'),
+    metoda: get('metoda'),
+    preferencje: getAll('preferencje').join('; '),
+    kontuzje: stan === 'brak bólu i ograniczeń' ? 'brak' : get('uwagi'),
+    uwagi: get('uwagi'),
+    system: /Win/.test(navigator.platform) ? 'Windows' : (/Mac/.test(navigator.platform) ? 'macOS' : 'Linux'),
+    zwrot: get('imie')
+  };
 }
 function renderMd(d){
   const g = k => (d[k]||'').trim() || '—';
-  return '# Profil zawodnika\n\n## Zawodnik\n- Imię / pseudonim: '+g('imie')+'\n- Sposób zwracania się: '+g('zwrot')+'\n- Ton trenera: '+g('ton')+'\n- System operacyjny: '+g('system')+'\n\n## Cel i kalendarz\n- Cel główny: '+g('cel_glowny')+'\n- Data celu: '+g('data_celu')+'\n- Inne ważne starty: '+g('starty_inne')+'\n\n## Punkt wyjścia\n- Rekordy / aktualny poziom: '+g('pb')+'\n- Staż biegowy: '+g('staz')+'\n- Dni treningowe w tygodniu: '+g('dni')+'\n- Kontuzje / ograniczenia: '+g('kontuzje')+'\n\n## Sprzęt i metoda\n- Zegarek / źródło danych: '+g('zegarek')+'\n- Preferowana metoda treningu: '+g('metoda')+'\n- Uwagi od zawodnika: '+g('uwagi')+'\n';
+  return '# Profil zawodnika\n\n## Zawodnik\n- Imię / pseudonim: '+g('imie')+'\n- Status: '+g('status')+'\n- Ton trenera: '+g('ton')+'\n- System operacyjny: '+g('system')+'\n\n## Cel i kalendarz\n- Cel główny: '+g('cel_glowny')+'\n- Data celu: '+g('data_celu')+'\n\n## Punkt wyjścia\n- Rekordy / aktualny poziom: '+g('pb')+'\n- Staż biegowy: '+g('staz')+'\n- Dni treningowe w tygodniu: '+g('dni')+'\n- Kontuzje / ograniczenia: '+g('kontuzje')+'\n\n## Sprzęt i metoda\n- Zegarek / źródło danych: '+g('zegarek')+'\n- Preferowana metoda treningu: '+g('metoda')+'\n- Preferencje treningowe: '+g('preferencje')+'\n- Uwagi od zawodnika: '+g('uwagi')+'\n';
 }
 
 document.getElementById('wizard').addEventListener('submit', async (e)=>{
@@ -137,7 +220,6 @@ document.getElementById('wizard').addEventListener('submit', async (e)=>{
   const data = collect();
   const token = new URLSearchParams(location.search).get('t') || '';
   let via = '';
-  // Droga 1: serwer lokalny zapisuje profil.md sam do katalogu repo.
   if (token && location.protocol.startsWith('http')) {
     try {
       const r = await fetch('/zapisz?t=' + encodeURIComponent(token), {
@@ -146,7 +228,6 @@ document.getElementById('wizard').addEventListener('submit', async (e)=>{
       if (r.ok) via = 'Serwer zapisał <code>profil.md</code> wprost do katalogu projektu.';
     } catch(_) {}
   }
-  // Droga 2: statyczny HTML — pobierz plik i wrzuć do folderu projektu.
   if (!via) {
     const blob = new Blob([renderMd(data)], {type:'text/markdown;charset=utf-8'});
     const a = document.createElement('a');

@@ -15,15 +15,24 @@ to nie powód, by obniżać rekomendację wizarda:
 
 ## Droga 1 — lokalny serwer wizarda (najwygodniejsza, zapisuje sam)
 
+**Serwer wizarda uruchamiasz TY (agent), nie użytkownik.** Użyj swojego narzędzia
+shell/exec: uruchom w tle `python wizard/serwer.py` (Windows: `py -3 wizard/serwer.py`;
+macOS/Linux: `python3 wizard/serwer.py`), odczytaj z jego wyjścia adres
+`http://127.0.0.1:<port>/?t=<token>` i podaj użytkownikowi **ten adres jako klikalny link**
+(nie ścieżkę pliku — kliknięcie nazwy pliku w czacie otwiera edytor, a nie uruchamia nic).
+Użytkownik zobaczy co najwyżej standardową prośbę środowiska o zgodę na uruchomienie —
+to normalne. Jeśli Twoje środowisko nie pozwala uruchamiać procesów w tle, podaj
+użytkownikowi dokładną komendę do uruchomienia samodzielnie (Windows: `wizard/uruchom.bat`,
+macOS/Linux: `wizard/uruchom.sh`) i poczekaj.
+
 Powiedz użytkownikowi (krótko, własnymi słowami), np.:
 
-> „Mam tu małą stronkę-wywiad. Działa tylko na Twoim komputerze — nic nie wysyła
-> do internetu — a na końcu sama zapisze wynik jako `profil.md` tutaj, w tym folderze.
-> Uruchom: `wizard/uruchom.bat` (Windows) albo `wizard/uruchom.sh` (macOS/Linux),
-> albo ręcznie: `python wizard/serwer.py`. Otworzy się przeglądarka, poklikasz
-> parę kroków, klikniesz „Zapisz i wróć do agenta” i napiszesz mi tu: gotowe.”
+> „Odpalam Ci małą stronkę-wywiad — działa tylko na Twoim komputerze, nic nie wysyła
+> do internetu. Kliknij link, poklikaj kafelki w paru krokach, kliknij
+> „Zapisz i wróć do agenta” i napisz mi tu: gotowe. Zapisze się sam jako
+> `profil.md` tutaj, w tym folderze.”
 
-Po jego „gotowe” przeczytaj `profil.md` z katalogu głównego repo.
+Po jego „gotowe” przeczytaj `profil.md` z katalogu głównego repo (i zatrzymaj serwer).
 
 Wykrywanie systemu: zapytaj użytkownika albo sprawdź środowisko narzędziowe —
 Windows → `.bat`/`py`, macOS/Linux → `.sh`/`python3`. Serwer startuje tylko na
