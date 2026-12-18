@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trener biegowy — wizard startowy</title>
+<style>
+  body{font-family:system-ui,Segoe UI,Arial,sans-serif;background:#0f1b2d;color:#eaf2ff;margin:0}
+  .wrap{max-width:640px;margin:24px auto;padding:0 16px 40px}
+  .coach{display:flex;gap:16px;align-items:center;background:#16283f;border-radius:16px;padding:16px;margin-bottom:20px}
+  .coach .face{font-size:64px;line-height:1}
+  .coach p{margin:0;font-size:15px}
+  .coach b{font-size:18px}
+  .step{display:none;background:#16283f;border-radius:16px;padding:20px}
+  .step.active{display:block}
+  h2{margin-top:0;font-size:20px}
+  small.hint{color:#9fb8d8;display:block;margin:-6px 0 12px}
+  label{display:block;margin:14px 0 4px;font-weight:600}
+  input,select,textarea{width:100%;box-sizing:border-box;padding:10px;border-radius:10px;border:1px solid #35517a;background:#0d1828;color:#eaf2ff;font-size:15px}
+  textarea{min-height:70px}
+  .row{display:flex;gap:10px;justify-content:space-between;margin-top:20px}
+  button{background:#ffb020;color:#1b1200;border:0;border-radius:10px;padding:11px 18px;font-size:15px;font-weight:700;cursor:pointer}
+  button.secondary{background:#243a57;color:#eaf2ff}
+  button:disabled{opacity:.5;cursor:default}
+  .dots{color:#9fb8d8;margin-bottom:10px;font-size:13px}
+  #done{display:none;background:#12351f;border-radius:16px;padding:20px}
+  #done a{color:#8be0a4}
+  code{background:#0d1828;padding:2px 6px;border-radius:6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="coach">
+    <div class="face">🏃‍♂️</div>
+    <p><b>Stary, jestem Twoim trenerem.</b><br>
+    Kliknij parę kroków, a potem wróć do agenta i napisz <code>gotowe</code>.
+    Odpowiadaj szczerze — szara strefa zaczyna się od kłamstwa w formularzu. 😉</p>
+  </div>
+  <div class="dots" id="dots"></div>
+
+  <form id="wizard">
+    <section class="step" data-step="0">
+      <h2>1. Cel i starty</h2>
+      <label>Imię lub pseudonim</label>
+      <input name="imie" placeholder="np. Marek / biegacz_88">
+      <label>Jak mam się zwracać?</label>
+      <input name="zwrot" placeholder="np. Marek (bez Panie Prezesie)">
+      <label>Główny cel (dystans + co chcesz osiągnąć)</label>
+      <input name="cel_glowny" placeholder="np. półmaraton poniżej 1:35">
+      <label>Data celu (jeśli znana)</label>
+      <input name="data_celu" type="date">
+      <label>Inne ważne starty po drodze</label>
+      <textarea name="starty_inne" placeholder="np. dycha we wrześniu (ważna), parkrun co tydzień (na luzie)"></textarea>
+    </section>
+
+    <section class="step" data-step="1">
+      <h2>2. Punkt wyjścia — bez ściemy</h2>
+      <label>Rekordy życiowe albo obecny poziom</label>
+      <input name="pb" placeholder="np. 10 km 44:12; ostatnio bezpiecznie 46:00">
+      <label>Staż biegowy</label>
+      <input name="staz" placeholder="np. 3 lata, ostatnio regularnie od roku">
+      <label>Realnie: ile dni treningowych w tygodniu?</label>
+      <input name="dni" placeholder="np. 4 — wt, czw, sob, nie">
+      <label>Kontuzje / ograniczenia (ważne!)</label>
+      <textarea name="kontuzje" placeholder="np. kolano po maratonie 2024; brak bólu od 2 mies."></textarea>
+    </section>
+
+    <section class="step" data-step="2">
+      <h2>3. Sprzęt, ton i metoda</h2>
+      <label>Zegarek / skąd brać dane?</label>
+      <select name="zegarek">
+        <option>COROS</option><option>Garmin</option><option>Polar</option>
+        <option>Suunto</option><option>Amazfit / inne</option>
+        <option>Tylko Strava</option><option>Na razie ręcznie / nie wiem</option>
+      </select>
+      <label>System operacyjny komputera</label>
+      <select name="system">
+        <option>Windows</option><option>macOS</option><option>Linux</option><option>Nie wiem</option>
+      </select>
+      <label>Jak ma mówić do Ciebie trener?</label>
+      <select name="ton">
+        <option value="twarda miłość — prosto z mostu, ale z głową">Twarda miłość (ostro, ale po ludzku)</option>
+        <option value="spokojny mentor">Spokojny mentor</option>
+        <option value="analityk danych">Analityk danych (liczby, trendy, wykresy)</option>
+        <option value="kumpel do biegania">Kumpel do biegania</option>
+        <option value="jeszcze nie wiem — zaproponuj">Nie wiem, zaproponuj mi coś</option>
+      </select>
+      <label>Metoda treningu (albo „nie wiem”)</label>
+      <input name="metoda" placeholder="np. nie wiem doradź / słyszałem o polaryzacji 80/20">
+      <label>Coś, co trener powinien wiedzieć</label>
+      <textarea name="uwagi" placeholder="np. pracuję na zmiany, nie biegam przed 6:00, nienawidzę bieżni"></textarea>
+    </section>
+
+    <div class="row">
+      <button type="button" class="secondary" id="prev">← Wstecz</button>
+      <button type="button" id="next">Dalej →</button>
+      <button type="submit" id="save" style="display:none">Zapisz i wróć do agenta</button>
+    </div>
+  </form>
+
+  <div id="done">
+    <h2>✅ Zapisane!</h2>
+    <p id="doneText"></p>
+    <p>Wróć teraz do swojego agenta i napisz: <code>gotowe</code></p>
+  </div>
+</div>
+
+<script>
+const steps = [...document.querySelectorAll('.step')];
+const dots = document.getElementById('dots');
+const prev = document.getElementById('prev'), next = document.getElementById('next'), save = document.getElementById('save');
+let cur = 0;
+function show(i){
+  steps.forEach((s,k)=>s.classList.toggle('active', k===i));
+  dots.textContent = 'Krok ' + (i+1) + ' z ' + steps.length;
+  prev.disabled = i===0;
+  next.style.display = i===steps.length-1 ? 'none' : '';
+  save.style.display = i===steps.length-1 ? '' : 'none';
+}
+prev.onclick = ()=>show(Math.max(0,cur-1));
+next.onclick = ()=>{cur=Math.min(steps.length-1,cur+1);show(cur);};
+show(0);
+
+function collect(){
+  const o = {};
+  new FormData(document.getElementById('wizard')).forEach((v,k)=>o[k]=v);
+  return o;
+}
+function renderMd(d){
+  const g = k => (d[k]||'').trim() || '—';
+  return '# Profil zawodnika\n\n## Zawodnik\n- Imię / pseudonim: '+g('imie')+'\n- Sposób zwracania się: '+g('zwrot')+'\n- Ton trenera: '+g('ton')+'\n- System operacyjny: '+g('system')+'\n\n## Cel i kalendarz\n- Cel główny: '+g('cel_glowny')+'\n- Data celu: '+g('data_celu')+'\n- Inne ważne starty: '+g('starty_inne')+'\n\n## Punkt wyjścia\n- Rekordy / aktualny poziom: '+g('pb')+'\n- Staż biegowy: '+g('staz')+'\n- Dni treningowe w tygodniu: '+g('dni')+'\n- Kontuzje / ograniczenia: '+g('kontuzje')+'\n\n## Sprzęt i metoda\n- Zegarek / źródło danych: '+g('zegarek')+'\n- Preferowana metoda treningu: '+g('metoda')+'\n- Uwagi od zawodnika: '+g('uwagi')+'\n';
+}
+
+document.getElementById('wizard').addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  save.disabled = true; save.textContent = 'Zapisuję…';
+  const data = collect();
+  const token = new URLSearchParams(location.search).get('t') || '';
+  let via = '';
+  // Droga 1: serwer lokalny zapisuje profil.md sam do katalogu repo.
+  if (token && location.protocol.startsWith('http')) {
+    try {
+      const r = await fetch('/zapisz?t=' + encodeURIComponent(token), {
+        method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(data)
+      });
+      if (r.ok) via = 'Serwer zapisał <code>profil.md</code> wprost do katalogu projektu.';
+    } catch(_) {}
+  }
+  // Droga 2: statyczny HTML — pobierz plik i wrzuć do folderu projektu.
+  if (!via) {
+    const blob = new Blob([renderMd(data)], {type:'text/markdown;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = 'profil.md'; a.click();
+    URL.revokeObjectURL(a.href);
+    via = 'Pobrano <code>profil.md</code> — przeciągnij ten plik do folderu projektu (tam, gdzie jest <code>AGENTS.md</code>), a agent go znajdzie.';
+  }
+  document.getElementById('doneText').innerHTML = via;
+  document.getElementById('done').style.display = 'block';
+  document.getElementById('wizard').style.display = 'none';
+  dots.textContent = '';
+  window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>

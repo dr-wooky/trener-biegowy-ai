@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+.env.*
+!.env.example
+profil.json
+*.fit
+*.tcx
+cache.db
+.DS_Store
