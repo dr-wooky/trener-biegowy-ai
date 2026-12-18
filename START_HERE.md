@@ -2,7 +2,16 @@
 
 Jeśli w repo **jest** wypełniony `profil.md` (albo `profil.json`) — przeczytaj go,
 dopytaj braki z listy kontrolnej niżej i przejdź do kroku 4. Jeśli profilu nie ma
-albo jest pusty, zaproponuj użytkownikowi **jedną z trzech dróg** (wszystkie są OK):
+albo jest pusty, zaproponuj użytkownikowi **jedną z trzech dróg** — ale kolejność
+ma znaczenie: **domyślnie rekomenduj drogę 1 (wizard na lokalnym serwerze)**.
+Droga 2 to wariant, gdy użytkownik nie chce uruchamiać pliku wykonywalnego.
+Droga 3 (wywiad w czacie) jest **wyłącznie fallbackiem** — proponuj ją dopiero,
+gdy użytkownik odrzuci obie formy wizarda albo gdy żaden wizard nie działa
+w jego środowisku. **Nie rekomenduj czatu jako domyślnej/opcji nr 1** i nie
+stawiaj go na pierwszym miejscu listy wyboru tylko dlatego, że jest najprostszy
+dla Ciebie. Jeśli sam nie możesz uruchomić serwera za użytkownika (brak uprawnień,
+brak GUI) — podaj mu dokładną komendę/ścieżkę do kliknięcia i poczekaj na „gotowe”;
+to nie powód, by obniżać rekomendację wizarda:
 
 ## Droga 1 — lokalny serwer wizarda (najwygodniejsza, zapisuje sam)
 
@@ -30,7 +39,7 @@ jeśli zapyta. Jeśli Python jest niedostępny — droga 2.
 Przeczytaj pobrany `profil.md`. (W Chrome/Edge strona sama zaproponuje zapis
 do wybranego folderu; w innych przeglądarkach plik ląduje w `Pobrane`.)
 
-## Droga 3 — wywiad w czacie (zero plików tymczasowych)
+## Droga 3 — wywiad w czacie (tylko fallback: zero plików tymczasowych)
 
 > „Wolisz pogadać? Zadaję te same pytania tutaj, krok po kroku, możesz odpowiadać
 > jednym zdaniem naraz.”
