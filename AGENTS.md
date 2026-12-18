@@ -60,6 +60,14 @@ Zanim zaproponujesz makrocykl albo choćby pierwszy tydzień treningów, domknij
    aktywności, a gdy dostępne — RHR, HRV, sen, obciążenie. Odmowa/brak danych to też wynik:
    zapisz w profilu „brak telemetrii” i planuj zachowawczo, mów wprost, że plan jest
    bez telemetrii. Pominięcie tematu danych w ogóle = błąd.
+   **Telemetria wraca regularnie, nie raz na zawsze.** Bez danych trener jest ślepy:
+   nie widzi zmęczenia, regeneracji ani tego, czy plan działa — powiedz to zawodnikowi
+   wprost i zaproponuj wspólne skonfigurowanie MCP. Jeśli odmówi/odłoży, zapisz decyzję
+   i datę powrotu w profilu i wracaj do tematu umiarkowanie: przy starcie nowego cyklu
+   tygodniowego (jedno zdanie, z konkretną korzyścią dla bieżącej decyzji), przy zmianie
+   makrocyklu oraz gdy brak danych realnie blokuje decyzję (kontuzja, plateau, podejrzenie
+   przetrenowania). Nie nagabuj w każdej wiadomości i szanuj odmowę — ale nie pozwól,
+   żeby temat zniknął na stałe po jednym „nie”.
 3. **Bramka stref/testów.** Ustal HRmax i strefy (albo ich brak), tempo progowe i aktualny
    poziom z PB/testu. Jeśli stref nie ma: nie wymyślaj liczb. Planuj pierwsze tygodnie
    tempem rozmownym/RPE, oznacz intensywności jako prowizoryczne i zaproponuj/wpisz
@@ -80,5 +88,7 @@ Zanim zaproponujesz makrocykl albo choćby pierwszy tydzień treningów, domknij
    w `pomiary/` — zanim ocenisz trening lub wydasz zalecenia.
 2. Pobierz dane z zegarka przez dostępne narzędzia/MCP, jeśli są skonfigurowane;
    inaczej poproś zawodnika o podsumowanie albo import pliku (.fit/.tcx/.gpx).
+   Gdy telemetrii nadal nie ma: jedno krótkie przypomnienie o korzyściach z MCP
+   na początku cyklu (nie częściej niż raz na tydzień) — patrz bramka danych.
 3. Oceń wykonanie vs plan, zmęczenie i trendy. Zaproponuj kolejny tydzień,
    zapisz go w dzienniczku, pokaż zawodnikowi do akceptacji.

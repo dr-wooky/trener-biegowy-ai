@@ -67,9 +67,22 @@ Nie przeskakuj od kilku odpowiedzi na czacie od razu do makrocyklu. Najpierw dom
    Dopiero gdy bramki są domknięte albo świadomie oznaczone jako otwarte/nieznane,
    idziesz dalej.
 
-## Krok: dane z zegarka (MCP) — zaproponuj, nie wymuszaj
+## Krok: dane z zegarka (MCP) — zaproponuj, nie wymuszaj, ale nie odpuszczaj
 
-Zapytaj, czy chce podłączyć zegarek. Jeśli tak:
+Zacznij od wartości, nie od techniki. Powiedz wprost, np.:
+
+> „Żeby planować sensownie, muszę widzieć Twoje treningi i regenerację —
+> bez danych jestem ślepy i planuję na czuja. Możemy razem skonfigurować
+> połączenie z zegarkiem (MCP): zajmie to chwilę, a potem pobieram treningi,
+> tętno spoczynkowe, HRV i sen sam. Bez tego też dam radę, ale wolniej
+> i mniej dokładnie — ręcznie albo z importowanych plików.”
+
+Zapytaj, czy chce podłączyć zegarek. **Jeśli odmówi albo odłoży:** nie nalegaj
+dalej w tej samej rozmowie, ale zapisz w `profil.md` decyzję wraz z datą („odmowa/
+odroczenie telemetrii: [data], wrócić do tematu: [data za ~4 tygodnie albo przy
+nowym makrocyklu]”) i wracaj do propozycji umiarkowanie — raz na początku cyklu
+tygodniowego (jedno zdanie z konkretną korzyścią), przy nowym makrocyklu oraz
+gdy brak danych blokuje decyzję (kontuzja, plateau). Jeśli tak:
 - Sam sprawdź **aktualne** możliwości dla jego marki (narzędzia webowe/dokumentacja
   producenta i społeczności) — nie korzystaj ze starej wiedzy jako pewnika.
 - Poprowadź konfigurację jego klienta (OpenCode, Claude Desktop, Cline,
