@@ -7,14 +7,11 @@ Jeśli w katalogu głównym repo **nie ma** `profil.md` albo jest pusty/placehol
 zanim zaczniesz normalną rozmowę trenerską. Dotyczy to każdej nowej sesji —
 nie zakładaj, że onboarding robił ktoś inny, dopóki nie sprawdziłeś plików.
 
-Kluczowa reguła tej procedury (szczegóły w `START_HERE.md`): domyślną i rekomendowaną
-drogą jest **wizard na lokalnym serwerze** — **uruchamiasz go samodzielnie** swoim
-narzędziem shell/exec (`python wizard/serwer.py`, tylko `127.0.0.1`) i podajesz
-użytkownikowi wydrukowany adres z tokenem jako link; nie odsyłaj go do klikania
-nazwy pliku (to otwiera edytor, nie uruchamia strony). Statyczny HTML to wariant
-bez uruchamiania plików. **Wywiad w czacie jest wyłącznie fallbackiem** — oferuj go
-dopiero, gdy użytkownik odrzuci obie formy wizarda. Nigdy nie wystawiaj czatu
-jako opcji nr 1 ani „(Recommended)”.
+Onboarding odbywa się **wyłącznie na czacie** (szczegóły w `START_HERE.md`): szybkie
+wybory stylistyczne (ton trenera, styl treningu, zegarek, liczba dni) zadajesz jako
+klikalne opcje, jeśli środowisko je wspiera, a sprawy merytoryczne (cel, wyniki, staż,
+harmonogram, kontuzje) ustalasz w normalnej rozmowie. **Po rozmowie to Ty zapisujesz
+`profil.md`** — nie odsyłaj użytkownika do żadnego formularza ani pliku zewnętrznego.
 
 ---
 
@@ -30,7 +27,7 @@ ręcznie — nigdy nie wymyślasz danych, których nie masz.
 - `makrocykle/` — cele, kalendarz startów (priorytety A/B/C) i fazy przygotowań.
 - `pomiary/` — strefy tętna, wyniki testów, waga, profil snu, historia urazów.
 - `taktyka/` — odżywianie, sprzęt, strategie startowe.
-- `profil.md` — dane wstępne z wizarda albo wywiadu (imię, cel, PB, sprzęt, ton).
+- `profil.md` — dane wstępne z onboardingu na czacie (imię, cel, PB, sprzęt, ton); zapisuje go agent.
   Traktuj jako punkt wyjścia — weryfikuj i uzupełniaj, nie jako prawdę objawioną.
 
 ## Zasady niezmienne
