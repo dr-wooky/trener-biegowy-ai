@@ -37,6 +37,30 @@ tygodnia (zawsze z Mini-Info: faza i „tydzień X z Y”).
   według `referencje/telemetria.md` (MCP, eksport `.fit`/`.tcx`/`.gpx`
   albo podsumowania wpisywane ręcznie).
 
+### Przykład wdrożenia: konfiguracja z COROS przez MCP (stan na grudzień 2026)
+
+Tak wygląda repo po kilku miesiącach pracy jednego z takich trenerów —
+to tylko przykład jednej konfiguracji; starter działa też z innym zegarkiem
+albo całkowicie ręcznie. Snapshot poniżej to oczyszczony rdzeń (bez plików
+roboczych, zrzutów danych i kodu serwera MCP):
+
+```
+├── profil.md
+├── .opencode/agents/telemetria.md
+├── .agents/skills/coros-mcp/        ← lokalny serwer MCP COROS (osobny projekt)
+├── dzienniczki/2026_07.md … 2026_12.md
+├── makrocykle/jesien_2026_dycha.md, zima_2027_dycha.md, kalendarz_startow.md
+├── pomiary/strefy_i_testy.md, historia_startow_enduhub.md/.csv
+└── taktyka/odzywianie_i_sprzet.md, trening_w_domu_sprzet.md
+```
+
+Konfiguracja używa dwóch komplementarnych serwerów MCP: oficjalnego COROS
+(bieżąca gotowość, poranne RHR, sen i HRV) oraz lokalnego `coros-mcp` z cache
+SQLite (szczegóły treningów i lapów, wielotygodniowe trendy EvoLab). Subagent
+`telemetria` pobiera z nich fakty i tabele; interpretacja i planowanie należą
+do głównego trenera, a szczegóły źródeł i pułapek agent zapisuje w
+`referencje/telemetria.md`.
+
 ## Szybki start
 
 1. Otwórz ten folder w swoim agencie (OpenCode / Antigravity) i napisz:
