@@ -5,7 +5,7 @@
 - **Pogoda (jeśli dostępna sieć):** [krótkie podsumowanie + wpływ na strój/pacing/porę biegu]
 
 ## Plan
-| Dzień | Trening (struktura: rozgrzewka → technika/ABC → główna część → schłodzenie) | Uwagi / Plan B przy zmęczeniu lub bólu |
+| Dzień | Trening | Uwagi / Plan B przy zmęczeniu lub bólu |
 |---|---|---|
 | Pon |  |  |
 | Wt |  |  |

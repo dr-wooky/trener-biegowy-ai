@@ -6,11 +6,7 @@ To uniwersalne dobre praktyki — zawsze dopasowuj je do **poziomu, fazy, dostę
 ## 1. Konstrukcja jednostki i nienakładanie bodźców
 
 - **Nie łącz dużej objętości i wysokiej intensywności w jednym treningu**, chyba że makrocykl i staż zawodnika wyraźnie to uzasadniają (np. świadoma jednostka specyficzna pod maraton/HM w BPS).
-- **Każdy akcent (tempo, próg, interwały, podbiegi) ma 4 części:**
-  1. **Rozgrzewka** — 10–15 min / 1,5–2 km spokojnego truchtu (niska intensywność).
-  2. **Aktywacja i technika** — krótka mobilność dynamiczna + element techniczny (zob. pkt 2) + 2–3 krótkie przebieżki dogrzewające.
-  3. **Część główna** — konkretny bodziec z jasnym celem (czas/dystans, intensywność, przerwy).
-  4. **Schłodzenie** — 5–10 min luźnego truchtu/marszu.
+- **Akcenty jakościowe** (tempo, próg, interwały, podbiegi) domyślnie obejmują rozgrzewkę i schłodzenie; aktywację/technikę dobieraj proporcjonalnie do bodźca i zdrowia (pkt 2), a od ramy odstępuj, gdy cel jednostki tego wymaga.
 - **Biegi spokojne (baza/regeneracja):** nie zamieniaj ich w „średnio szybkie”. Jeśli zawodnik wraca po zmęczeniu lub ma kiepski sen, ważniejszy jest czas w niskiej intensywności niż konkretne tempo.
 
 ## 2. Technika biegowa, ABC i rytmy (dobieraj warunkowo)

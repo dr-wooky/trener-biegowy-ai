@@ -164,9 +164,8 @@ przerwa, wyjazd albo tempo adaptacji — **koryguj `makrocykle/` od razu**, nie 
    albo **rewizja `makrocykle/`**.
 4. Przed pokazaniem kolejnego tygodnia odhacz checklistę jakości:
    - **Kontekst:** Mini-Info (faza, tydzień X z Y, cel tygodnia) i zgodność z aktualnym `makrocykle/`.
-   - **Konstrukcja i technika:** akcent ma rozgrzewkę, element techniczny/aktywację,
-     część główną i schłodzenie; technika/rytmy/siła są obecne albo ich brak jest
-     świadomie uzasadniony (poziom/faza/uraz) — wg `referencje/metodyka.md`.
+   - **Konstrukcja:** sensowna rozgrzewka, część główna i schłodzenie; technika
+     proporcjonalnie do bodźca i zdrowia — wg `referencje/metodyka.md`.
    - **Realizm i obciążenie:** brak nakładania bodźców (objętość + intensywność),
      tempa wynikają z aktualnych danych (bez ślepej ekstrapolacji krótkich testów).
    - **Bezpieczeństwo i taktyka:** wpisany Plan B / kryterium odpuszczenia;
