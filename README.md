@@ -1,11 +1,45 @@
-# Trener biegowy — starter
+# Trener biegowy AI — starter (`trener-biegowy-ai`)
 
-Twój osobisty trener AI w repozytorium Markdown. Działa z dowolnym agentem
-(OpenCode, Claude Desktop, Cline, Antigravity…), z zegarkiem albo bez.
+Twój osobisty trener biegania jako repozytorium Markdown: agent kodujący pracuje
+w tym folderze, a pliki Markdown są jego pamięcią długotrwałą (profil, makrocykl,
+dzienniczki, pomiary). Działa z zegarkiem przez MCP albo bez zegarka (ręcznie /
+import plików).
+
+## Jak to działa
+
+Trzy warstwy plików:
+
+1. **Reguły trenera — `AGENTS.md`** (główna instrukcja agenta): bramki przed
+   pierwszym planem (medyczna, danych, stref/testów), zasady adaptacji planu,
+   cotygodniowy cykl pracy i proaktywne aktualizowanie pamięci projektu.
+2. **Onboarding — `START_HERE.md`**: pierwsze uruchomienie agent przeprowadza na
+   czacie (bez formularzy), po rozmowie sam zapisuje `profil.md` i tworzy
+   szkielety plików z `szablony/`.
+3. **Wiedza i pamięć — `referencje/` + katalogi robocze**: `metodyka.md` (dobre
+   praktyki trenerskie), `telemetria.md` (jak pobierać dane z zegarka; agent
+   rejestruje tu też własne narzędzia obliczeniowe, których używa zamiast
+   liczyć „w głowie”) oraz zakładane przy starcie `dzienniczki/`, `makrocykle/`,
+   `pomiary/`, `taktyka/`.
+
+Przebieg: brak `profil.md` → onboarding → bramki → makrocykl i pierwszy tydzień
+→ dalej cotygodniowy cykl: odczyt danych → ocena wykonania → plan kolejnego
+tygodnia (zawsze z Mini-Info: faza i „tydzień X z Y”).
+
+### Środowiska
+
+- **OpenCode (pełny tryb):** subagent `telemetria`
+  (`.opencode/agents/telemetria.md`) pobiera i normalizuje dane z MCP
+  (treningi, sen, RHR, HRV, obciążenie) bez edycji plików; główny trener
+  interpretuje dane i planuje.
+- **Antigravity (i inne agenty, np. Claude Desktop, Cline):** ten sam zestaw
+  plików i reguł; subagenta nie ma, więc główny agent pobiera dane sam,
+  według `referencje/telemetria.md` (MCP, eksport `.fit`/`.tcx`/`.gpx`
+  albo podsumowania wpisywane ręcznie).
 
 ## Szybki start
 
-1. Otwórz ten folder w swoim agencie i napisz: **„przeczytaj START_HERE.md i przeprowadź mnie przez pierwsze uruchomienie”**.
+1. Otwórz ten folder w swoim agencie (OpenCode / Antigravity) i napisz:
+   **„przeczytaj START_HERE.md i przeprowadź mnie przez pierwsze uruchomienie”**.
 2. Agent przeprowadzi onboarding w zwykłej rozmowie na czacie: ton trenera, styl
    treningu, zegarek, liczbę dni, cele, wyniki, harmonogram, kontuzje i to, jak
    chcesz prowadzić pliki/dzienniczek, ustalacie po ludzku. Agent sam zapisuje
@@ -14,4 +48,6 @@ Twój osobisty trener AI w repozytorium Markdown. Działa z dowolnym agentem
    i przygotuje pierwszy plan. Dalej: cotygodniowy cykl w `dzienniczki/`.
 
 > Trener AI nie jest lekarzem i nie diagnozuje kontuzji. Sekrety/tokeny trzymaj
-> w konfiguracji agenta, nigdy w plikach repo.
+> w konfiguracji agenta, nigdy w plikach repo. Pliki robocze z Twoimi danymi
+> (profil, dzienniczki, pomiary) to Twoja prywatna historia treningowa —
+> decyduj sam, czy i co publikujesz dalej.
