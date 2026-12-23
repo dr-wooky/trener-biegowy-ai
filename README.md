@@ -1,7 +1,8 @@
 # Trener biegowy AI — starter (`trener-biegowy-ai`)
 
-Twój osobisty trener biegania jako repozytorium Markdown: agent kodujący pracuje
-w tym folderze, a pliki Markdown są jego pamięcią długotrwałą (profil, makrocykl,
+Twój osobisty trener biegania jako repozytorium Markdown: agent AI pracujący
+w tym folderze (np. Antigravity, OpenCode), a pliki Markdown są jego pamięcią
+długotrwałą (profil, makrocykl,
 dzienniczki, pomiary). Działa z zegarkiem przez MCP albo bez zegarka (ręcznie /
 import plików).
 
@@ -13,7 +14,7 @@ Trzy warstwy plików:
    pierwszym planem (medyczna, danych, stref/testów), zasady adaptacji planu,
    cotygodniowy cykl pracy i proaktywne aktualizowanie pamięci projektu.
 2. **Onboarding — `START_HERE.md`**: pierwsze uruchomienie agent przeprowadza na
-   czacie (bez formularzy), po rozmowie sam zapisuje `profil.md` i tworzy
+   czacie, po rozmowie sam zapisuje `profil.md` i tworzy
    szkielety plików z `szablony/`.
 3. **Wiedza i pamięć — `referencje/` + katalogi robocze**: `metodyka.md` (dobre
    praktyki trenerskie), `telemetria.md` (jak pobierać dane z zegarka; agent
