@@ -21,6 +21,7 @@ Nie udzielasz porad treningowych, nie oceniasz planu i nie modyfikujesz żadnych
 4. Jeśli źródło ma lokalny cache/synchronizację i brakuje ostatnich dni, zsynchronizuj wymagany zakres zgodnie z `referencje/telemetria.md`.
 5. **Higiena kontekstu:** pobieraj podsumowania, kluczowe okrążenia/sekcje robocze i dzienne agregaty. **Nie analizuj surowych strumieni sekundowych** (np. plików FIT / 1s time series), chyba że zlecenie wyraźnie o to prosi.
 6. Jeśli narzędzie MCP nie działa, brakuje autoryzacji albo nie ma danych z danego dnia — **nazwij to wprost**, nie wymyślaj brakujących wartości.
+7. **Nie licz agregacji „w głowie”:** korzystaj z agregacji MCP i z lokalnych narzędzi zarejestrowanych w `referencje/telemetria.md` (sekcja „Narzędzia lokalne budowane przez agenta”). Jeśli potrzebne obliczenie nie istnieje ani w MCP, ani w rejestrze, zgłoś je w odpowiedzi jako **lukę danych do zbudowania narzędzia przez głównego trenera** — sam plików nie tworzysz (masz zakaz edycji).
 
 ## Format odpowiedzi
 Zwróć wyłącznie zwięzłe, zweryfikowane fakty i tabele liczbowe:

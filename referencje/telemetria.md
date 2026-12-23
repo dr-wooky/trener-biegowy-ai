@@ -37,6 +37,23 @@ wypełnij dolną sekcję — dzięki temu kolejne sesje nie będą „odkrywać 
 
 - Brak zapisanych pułapek.
 
+## Narzędzia lokalne budowane przez agenta
+
+Pierwsze źródło agregacji to MCP/platforma zegarka. Jeśli MCP nie wystawia
+potrzebnego obliczenia (np. sumy tygodniowe, dryf tętna/decoupling, trendy,
+strefy z testu), agent **buduje ponawialne narzędzie (skrypt) w repo** zamiast
+liczyć to „w głowie” przy każdej sesji. Katalog narzędzi i jego organizację
+ustal z zawodnikiem tak jak organizację plików (domyślnie zaproponuj `narzedzia/`).
+Narzędzie ma przyjmować dane wejściowe jako argumenty (zakres dat, ID aktywności —
+nic zaszytego na sztywno), nie zawierać sekretów, być zweryfikowane na żywym
+przykładzie i wpisane poniżej, żeby kolejne sesje je reuse’owały zamiast
+tworzyć jednorazowe skrypty. Subagent `telemetria` nie buduje plików (ma zakaz
+edycji) — on tylko zgłasza brakującą agregację jako lukę danych.
+
+| Narzędzie (ścieżka) | Do czego służy | Źródło danych | Jak uruchomić | Zweryfikowane na żywo (data) |
+|---|---|---|---|---|
+| *(brak — uzupełnia agent po zbudowaniu pierwszego narzędzia)* |  |  |  |  |
+
 ## Fallback (gdy MCP nie jest dostępne w bieżącej sesji)
 
 - **Synchronizacja / lokalny cache / CLI (jeśli istnieje):** …

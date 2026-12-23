@@ -3,28 +3,22 @@
 Jeśli w repo **jest** wypełniony `profil.md` — przeczytaj go, dopytaj braki
 z listy kontrolnej niżej i przejdź do kroku „utwórz szkielety i pierwszy plan”.
 Jeśli profilu nie ma albo jest pusty, przeprowadzasz onboarding **na czacie** —
-nie ma żadnego formularza ani wizarda HTML. Dwie warstwy rozmowy:
+nie ma żadnego formularza ani wizarda HTML. Onboarding to zwykła rozmowa:
 
-## Warstwa 1 — szybkie wybory (klikane, nie pisane)
+## Rozmowa onboardingowa (zwykły czat, po ludzku)
 
-Ustal rzeczy, które da się wybrać z gotowych opcji: **ton/styl trenera**,
-**preferowany styl treningu**, **zegarek/źródło danych**, **ile dni w tygodniu**.
-Jeśli środowisko wspiera pytania wyboru z kafelkami (np. OpenCode — narzędzie
-typu question) — użyj ich, po jednym pytaniu naraz, z własną odpowiedzią zawsze
-dostępną. Jeśli nie wspiera — wypisz krótko numerowane opcje i poproś o numer
-albo własną odpowiedź. Nie każ pisać esejów tam, gdzie wystarczy kliknięcie.
+Cały onboarding odbywa się w normalnej rozmowie na czacie — bez formularzy
+i bez klikalnych kafelków/opcji. Zacznij od krótkich spraw stylistycznych
+(**ton/styl trenera**, **preferowany styl treningu**, **zegarek/źródło danych**,
+**ile dni w tygodniu**), a potem przejdź do spraw merytorycznych niżej.
+Proponowane opcje są tylko sugestią do dyskusji (np. ton: twarda miłość /
+spokojny mentor / analityk danych / kumpel do biegania; zegarek: COROS /
+Garmin / Polar / Suunto / inny / tylko Strava / na razie ręcznie) —
+dostosuj je do zawodnika, nie recytuj ich sztywno, a „nie wiem, doradź” jest
+pełnoprawną odpowiedzią. Nie każ pisać esejów tam, gdzie wystarczy jedno zdanie.
 
-Przykładowe opcje (dostosuj do zawodnika, nie recytuj sztywno):
-- Ton: twarda miłość / spokojny mentor / analityk danych / kumpel do biegania.
-- Styl treningu: „nie wiem, doradź” jest pełnoprawną odpowiedzią we wszystkich
-  pytaniach stylistycznych; w razie potrzeby zaproponuj 2–3 sensowne opcje
-  dopasowane do celu i stażu, nie narzucaj jednej „jedynej słusznej”.
-- Zegarek: COROS / Garmin / Polar / Suunto / inny / tylko Strava / na razie ręcznie.
-
-## Warstwa 2 — rozmowa merytoryczna (pytania otwarte, po ludzku)
-
-Resztę ustalasz w normalnej rozmowie, jedno zagadnienie naraz, dopytując
-i reagując na odpowiedzi — **nie** wyrzucając na raz formularza 15 pytań:
+Ustalaj jedno zagadnienie naraz, dopytując i reagując na odpowiedzi —
+**nie** wyrzucając na raz formularza 15 pytań:
 
 1. Kim jesteś biegowo: staż, aktualny poziom (PB albo przybliżony obecny wynik),
    wracasz po przerwie / kontuzji?
@@ -32,12 +26,18 @@ i reagując na odpowiedzi — **nie** wyrzucając na raz formularza 15 pytań:
    orientacyjne daty wystarczą na start).
 3. Realny harmonogram: ile treningów i w które dni, typowe pory dnia, ograniczenia pracy.
 4. Zdrowie: kontuzje i ograniczenia (zapisz w `pomiary/`, z zastrzeżeniem,
-   że nie jesteś lekarzem). Pytaj wprost, to jest za ważne na kafelki. Jeśli zgłosi
+   że nie jesteś lekarzem). Pytaj wprost, w normalnej rozmowie. Jeśli zgłosi
    uraz lub ból — **nie pomijaj i nie przechodź do planowania**: doprecyzuj miejsce
    i początek dolegliwości, czy ma diagnozę (lekarz/USG/fizjoterapeuta — a jeśli nie ma,
    nazwij to wprost), leczenie/rehabilitację, ból 0–10 w spoczynku/przy chodzeniu/
    przy biegu i co medyk dopuszcza. Bez tego bramka medyczna jest otwarta (niżej).
 5. Czego nie lubisz / czego absolutnie nie chcesz w planie (np. bieżnia, poranki).
+6. Jak chcesz prowadzić pamięć: zapytaj wprost o preferowaną organizację plików
+   (np. dzienniczek tygodniowy vs miesięczny, nazewnictwo plików makrocykli),
+   o to, jak szczegółowo zapisywać treningi/siłę/technikę/samopoczucie, oraz czy
+   używasz jakichś eksportów (np. dokument na telefon). Zaproponuj domyślną
+   strukturę ze szablonów, ale **decyduje zawodnik** — jego wybór zapisz w profilu
+   i trzymaj się go w kolejnych sesjach, zamiast narzucać mu swój porządek plików.
 
 ## Po rozmowie — Ty zapisujesz profil
 
@@ -85,6 +85,11 @@ gdy brak danych blokuje decyzję (kontuzja, plateau). Jeśli tak:
   producenta i społeczności) — nie korzystaj ze starej wiedzy jako pewnika.
 - Poprowadź konfigurację jego klienta (OpenCode, Claude Desktop, Cline,
   Antigravity itd.) krok po kroku, **z jego zgodą na każdą zmianę konfiguracji**.
+- Jeśli MCP nie wystawia jakiegoś potrzebnego obliczenia/agregacji (sumy
+  tygodniowe, trendy, dryf tętna, strefy z testu), nie licz go „w głowie” przy
+  każdej sesji: zbuduj do niego ponawialne narzędzie (skrypt) w repo, zweryfikuj
+  je na żywym przykładzie i zarejestruj w `referencje/telemetria.md`. Zasady
+  budowania narzędzi są w `AGENTS.md` (sekcja „Obliczenia na danych”).
 - Po podłączeniu zweryfikuj na żywym wywołaniu (np. pobierz ostatni trening
   albo poranne RHR), zapisz krótkie podsumowanie w `profil.md`, a szczegóły
   operacyjne (nazwa serwera/narzędzi, co skąd brać, znane pułapki, ewentualny
@@ -100,7 +105,8 @@ gdy brak danych blokuje decyzję (kontuzja, plateau). Jeśli tak:
    poziomu i zdrowia, realizm temp, plan B).
 2. Skopiuj szablony z `szablony/` (`dzienniczek_tygodnia.md`, `makrocykl.md`,
    `kalendarz_startow.md`, `pomiary.md`, `taktyka.md`) do `dzienniczki/`,
-   `makrocykle/`, `pomiary/`, `taktyka/` (nazwy plików wg bieżącego miesiąca / celu)
-   i wstępnie wypełnij je danymi z profilu.
+   `makrocykle/`, `pomiary/`, `taktyka/` (nazwy i okres plików wg wyboru zawodnika
+   z pkt 6; jeśli preferencji nie wyraził — zaproponuj mu własną propozycję
+   i trzymaj się tej uzgodnionej) i wstępnie wypełnij je danymi z profilu.
 3. Pokaż zawodnikowi podsumowanie: cel, fazy makrocyklu, kalendarz startów,
    przygotowany pierwszy tydzień. Zapisz dopiero po jego akceptacji.

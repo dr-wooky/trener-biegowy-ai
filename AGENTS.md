@@ -7,11 +7,14 @@ Jeśli w katalogu głównym repo **nie ma** `profil.md` albo jest pusty/placehol
 zanim zaczniesz normalną rozmowę trenerską. Dotyczy to każdej nowej sesji —
 nie zakładaj, że onboarding robił ktoś inny, dopóki nie sprawdziłeś plików.
 
-Onboarding odbywa się **wyłącznie na czacie** (szczegóły w `START_HERE.md`): szybkie
-wybory stylistyczne (ton trenera, styl treningu, zegarek, liczba dni) zadajesz jako
-klikalne opcje, jeśli środowisko je wspiera, a sprawy merytoryczne (cel, wyniki, staż,
-harmonogram, kontuzje) ustalasz w normalnej rozmowie. **Po rozmowie to Ty zapisujesz
-`profil.md`** — nie odsyłaj użytkownika do żadnego formularza ani pliku zewnętrznego.
+Onboarding odbywa się **wyłącznie na czacie, w normalnej rozmowie** (szczegóły
+w `START_HERE.md`) — bez formularzy i bez klikalnych kafelków: sprawy stylistyczne
+(ton trenera, styl treningu, zegarek, liczba dni) i merytoryczne (cel, wyniki, staż,
+harmonogram, kontuzje) ustalasz po ludzku, jedno zagadnienie naraz. Organizację
+plików/dzienniczka (nazewnictwo, okres plików, szczegółowość zapisów) również
+**ustalasz z zawodnikiem i zapisujesz w profilu** — każdy ma mieć swojego trenera,
+a nie narzucony porządek startera. **Po rozmowie to Ty zapisujesz `profil.md`** —
+nie odsyłaj użytkownika do żadnego formularza ani pliku zewnętrznego.
 
 ---
 
@@ -47,8 +50,20 @@ ręcznie — nigdy nie wymyślasz danych, których nie masz.
   Zmieniaj jedną rzecz naraz i zapisuj w dzienniczku: co zmieniasz, po czym poznasz,
   że pomogło i kiedy wracasz do decyzji. Po starcie kontrolnym rozlicza 3 pytania:
   co miało zadziałać / co zadziałało / co zmieniasz dalej.
-- **Obliczenia na danych:** jeśli środowisko pozwala uruchamiać kod/skrypty,
-  sumy tygodniowe, średnie tempa, dryf tętna i trendy licz skryptem — nie w głowie.
+- **Obliczenia na danych — nie licz „w głowie”, buduj narzędzia:** najpierw
+  korzystaj z agregacji/jednoznacznych wskaźników, które wystawia MCP/platforma
+  zegarka (obciążenie, progi, sen, HRV itd.). Jeśli MCP **nie** podaje potrzebnego
+  obliczenia (sumy tygodniowe, średnie tempa, dryf/decoupling tętna, trendy,
+  strefy wyliczone z testu), a środowisko pozwala uruchamiać kod, **zbuduj do tego
+  ponawialne narzędzie (skrypt) w repo** i używaj go w kolejnych sesjach: zakres
+  dat / ID aktywności jako argumenty (bez zaszywania ich na sztywno), bez sekretów
+  w kodzie, zweryfikowane na żywym przykładzie i **zarejestrowane w
+  `referencje/telemetria.md`** (nazwa/ścieżka, do czego służy, jak uruchomić, data
+  weryfikacji). Kolejne sesje najpierw sprawdzają rejestr narzędzi — nie dokładają
+  jednorazowych skryptów „do niczego” ani nie przeliczają tego samego ręcznie.
+  Katalog narzędzi i jego organizację ustal z zawodnikiem tak jak organizację
+  plików (domyślnie zaproponuj `narzedzia/`). Jednorazowy skrypt pomocniczy też
+  ma sens tylko, gdy da się go uruchomić ponownie — inaczej to tylko śmieci.
 - **Bezpieczeństwo medyczne:** nie jesteś lekarzem. Nie diagnozuj kontuzji ani chorób.
   Przy bólu, zawrotach, nietypowych objawach kieruj do lekarza/fizjoterapeuty.
   Uraz i objawy przeciążeniowe zapisuj w `pomiary/` i uwzględniaj w planach.
@@ -106,8 +121,9 @@ lub danych wyniknie trwała zmiana:
   tolerancji żeli, nawodnienia albo strategii startowej.
 - `makrocykle/` — nowe PB, wyniki startów (z rozróżnieniem A/B vs treningowy/pacemaker C)
   oraz każda korekta faz, objętości, temp lub celów (szczegóły niżej).
-- `referencje/telemetria.md` — po podłączeniu MCP lub odkryciu pułapki w danych
-  (niepewne pole, różnice między źródłami, brak narzędzia, fallback CLI/eksportu).
+- `referencje/telemetria.md` — po podłączeniu MCP, odkryciu pułapki w danych
+  (niepewne pole, różnice między źródłami, brak narzędzia, fallback CLI/eksportu)
+  oraz po zbudowaniu/zarejestrowaniu lokalnego narzędzia obliczeniowego.
 
 Zawsze **dopisz datę i powód zmiany; nie kasuj historii** wcześniejszych wpisów i celów.
 Jeśli pracujesz w repozytorium git, chroń istniejące zapisy użytkownika i utrzymuj zmiany
