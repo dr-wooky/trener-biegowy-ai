@@ -41,12 +41,10 @@ i reagując na odpowiedzi — **nie** wyrzucając na raz formularza 15 pytań:
 
 ## Po rozmowie — Ty zapisujesz profil
 
-1. Zapisz wynik do `profil.md` w katalogu głównym repo własnymi słowami agenta
-   (nie wymagaj od użytkownika żadnego pliku z zewnątrz). Struktura profilu:
-   zawodnik (imię, status), cel i kalendarz, punkt wyjścia (PB/staż/dni/kontuzje),
-   sprzęt i źródło danych, ton, metoda, preferencje, uwagi oraz sekcję
-   „Status danych na start” (co wiemy z pomiarów, czego nie wiemy — strefy,
-   telemetria, kontuzja/diagnoza). Datę pierwszego uruchomienia dopisz na końcu.
+1. Zapisz wynik do `profil.md` w katalogu głównym repo na bazie
+   `szablony/profil.md`, własnymi słowami agenta (nie wymagaj od użytkownika
+   żadnego pliku z zewnątrz). Uzupełnij wszystkie sekcje, w tym
+   „Status danych na start” oraz datę pierwszego uruchomienia.
 2. Pokaż użytkownikowi krótkie podsumowanie profilu i zapytaj, czy coś poprawić.
 3. Dalej: krok MCP (niżej) i szkielety + pierwszy plan.
 
@@ -88,13 +86,21 @@ gdy brak danych blokuje decyzję (kontuzja, plateau). Jeśli tak:
 - Poprowadź konfigurację jego klienta (OpenCode, Claude Desktop, Cline,
   Antigravity itd.) krok po kroku, **z jego zgodą na każdą zmianę konfiguracji**.
 - Po podłączeniu zweryfikuj na żywym wywołaniu (np. pobierz ostatni trening
-  albo poranne RHR) i zapisz w `profil.md`, co działa.
+  albo poranne RHR), zapisz krótkie podsumowanie w `profil.md`, a szczegóły
+  operacyjne (nazwa serwera/narzędzi, co skąd brać, znane pułapki, ewentualny
+  fallback CLI/cache) wpisz do `referencje/telemetria.md` — żeby kolejne sesje
+  i subagent `telemetria` nie odkrywały koła na nowo.
 - Jeśli MCP się nie da albo użytkownik woli ręcznie: ustal tryb manualny
   (wpisywanie podsumowań do dzienniczka / import .fit/.tcx/.gpx). To jest pełnoprawna droga.
 
 ## Krok: utwórz szkielety i pierwszy plan
 
-1. Skopiuj szablony z `szablony/` do `dzienniczki/`, `makrocykle/`, `pomiary/`, `taktyka/`
-   (nazwy plików wg bieżącego miesiąca / celu) i wstępnie wypełnij je danymi z profilu.
-2. Pokaż zawodnikowi podsumowanie: cel, fazy makrocyklu, kalendarz startów,
+1. Przeczytaj `referencje/metodyka.md`, żeby ułożyć makrocykl i pierwszy tydzień
+   zgodnie z dobrymi praktykami (struktura jednostek, technika/siła dopasowane do
+   poziomu i zdrowia, realizm temp, plan B).
+2. Skopiuj szablony z `szablony/` (`dzienniczek_tygodnia.md`, `makrocykl.md`,
+   `kalendarz_startow.md`, `pomiary.md`, `taktyka.md`) do `dzienniczki/`,
+   `makrocykle/`, `pomiary/`, `taktyka/` (nazwy plików wg bieżącego miesiąca / celu)
+   i wstępnie wypełnij je danymi z profilu.
+3. Pokaż zawodnikowi podsumowanie: cel, fazy makrocyklu, kalendarz startów,
    przygotowany pierwszy tydzień. Zapisz dopiero po jego akceptacji.
