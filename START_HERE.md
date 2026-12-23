@@ -1,7 +1,7 @@
 # Pierwsze uruchomienie — instrukcja dla agenta
 
 Jeśli w repo **jest** wypełniony `profil.md` — przeczytaj go, dopytaj braki
-z listy kontrolnej niżej i przejdź do kroku „utwórz szkielety i pierwszy plan”.
+z listy kontrolnej niżej i przejdź do kroku „wypełnij szkielety katalogów i pierwszy plan”.
 Jeśli profilu nie ma albo jest pusty, przeprowadzasz onboarding **na czacie** —
 nie ma żadnego formularza ani wizarda HTML. Onboarding to zwykła rozmowa:
 
@@ -98,7 +98,7 @@ gdy brak danych blokuje decyzję (kontuzja, plateau). Jeśli tak:
 - Jeśli MCP się nie da albo użytkownik woli ręcznie: ustal tryb manualny
   (wpisywanie podsumowań do dzienniczka / import .fit/.tcx/.gpx). To jest pełnoprawna droga.
 
-## Krok: utwórz szkielety i pierwszy plan
+## Krok: wypełnij szkielety katalogów i pierwszy plan
 
 1. Przeczytaj `referencje/metodyka.md`, żeby ułożyć makrocykl i pierwszy tydzień
    zgodnie z dobrymi praktykami (struktura jednostek, technika/siła dopasowane do

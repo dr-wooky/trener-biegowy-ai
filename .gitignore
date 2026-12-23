@@ -9,3 +9,12 @@ __pycache__/
 *.tcx
 cache.db
 .DS_Store
+# Tresc runtime zawodnika w katalogach-strukturach (same katalogi zostaja przez .gitkeep)
+/dzienniczki/*
+!/dzienniczki/.gitkeep
+/makrocykle/*
+!/makrocykle/.gitkeep
+/pomiary/*
+!/pomiary/.gitkeep
+/taktyka/*
+!/taktyka/.gitkeep

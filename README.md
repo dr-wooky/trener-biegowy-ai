@@ -18,8 +18,8 @@ Trzy warstwy plików:
 3. **Wiedza i pamięć — `referencje/` + katalogi robocze**: `metodyka.md` (dobre
    praktyki trenerskie), `telemetria.md` (jak pobierać dane z zegarka; agent
    rejestruje tu też własne narzędzia obliczeniowe, których używa zamiast
-   liczyć „w głowie”) oraz zakładane przy starcie `dzienniczki/`, `makrocykle/`,
-   `pomiary/`, `taktyka/`.
+   liczyć „w głowie”) oraz istniejące od razu katalogi robocze `dzienniczki/`,
+   `makrocykle/`, `pomiary/`, `taktyka/`, `narzedzia/` (agent wypełnia je przy starcie).
 
 Przebieg: brak `profil.md` → onboarding → bramki → makrocykl i pierwszy tydzień
 → dalej cotygodniowy cykl: odczyt danych → ocena wykonania → plan kolejnego
